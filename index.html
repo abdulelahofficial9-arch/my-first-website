@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>iPhone 16 Pro Max</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #000;
+      color: #fff;
+    }
+
+    /* NAV */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 60px;
+      background-color: rgba(0, 0, 0, 0.85);
+      border-bottom: 1px solid #1a1a1a;
+      position: relative;
+    }
+
+    nav .logo {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: #fff;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 36px;
+    }
+
+    nav ul li a {
+      color: #aaa;
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 0.2s;
+    }
+
+    nav ul li a:hover {
+      color: #fff;
+    }
+
+    nav .nav-cta {
+      background: #0071e3;
+      color: #fff;
+      padding: 9px 20px;
+      border-radius: 20px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+
+    nav .nav-cta:hover {
+      background: #0077ed;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 80px 20px;
+      background: radial-gradient(ellipse at top, #1a1a2e 0%, #000 60%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(120, 80, 255, 0.15) 0%, transparent 70%);
+      top: 10%;
+      left: 50%;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .hero .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #ccc;
+      font-size: 13px;
+      padding: 6px 16px;
+      border-radius: 20px;
+      margin-bottom: 28px;
+      letter-spacing: 0.5px;
+    }
+
+    .hero h1 {
+      font-size: clamp(52px, 8vw, 96px);
+      font-weight: 700;
+      letter-spacing: -2px;
+      line-height: 1.05;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #fff 40%, #aaa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero .subtitle {
+      font-size: clamp(18px, 3vw, 28px);
+      color: #888;
+      font-weight: 300;
+      margin-bottom: 40px;
+      letter-spacing: 0.5px;
+    }
+
+    .hero .cta-group {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn-primary {
+      background: #0071e3;
+      color: #fff;
+      padding: 16px 36px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 500;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: #0077ed;
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: #0071e3;
+      padding: 16px 36px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 500;
+      border: 1px solid #0071e3;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(0, 113, 227, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .hero .phone-visual {
+      margin-top: 60px;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero .phone-visual img {
+      width: 300px;
+      max-width: 90vw;
+      height: auto;
+      filter: drop-shadow(0 40px 80px rgba(120, 80, 255, 0.25)) drop-shadow(0 0 40px rgba(0, 113, 227, 0.15));
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50%       { transform: translateY(-14px); }
+    }
+
+    /* FEATURES */
+    .features {
+      padding: 100px 60px;
+      background: #000;
+    }
+
+    .section-label {
+      text-align: center;
+      font-size: 13px;
+      color: #0071e3;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      font-weight: 500;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 700;
+      letter-spacing: -1px;
+      margin-bottom: 16px;
+    }
+
+    .section-desc {
+      text-align: center;
+      color: #888;
+      font-size: 18px;
+      max-width: 560px;
+      margin: 0 auto 70px;
+      line-height: 1.6;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .feature-card {
+      background: #111;
+      border: 1px solid #1e1e1e;
+      border-radius: 20px;
+      padding: 36px 32px;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+
+    .feature-card:hover {
+      border-color: #333;
+      transform: translateY(-4px);
+    }
+
+    .feature-icon {
+      font-size: 36px;
+      margin-bottom: 20px;
+    }
+
+    .feature-card h3 {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .feature-card p {
+      color: #888;
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    /* SPECS */
+    .specs {
+      padding: 100px 60px;
+      background: #050508;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .specs::before {
+      content: "";
+      position: absolute;
+      width: 800px;
+      height: 800px;
+      background: radial-gradient(circle, rgba(0, 113, 227, 0.07) 0%, transparent 65%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .spec-card {
+      background: linear-gradient(145deg, #141414, #0d0d0d);
+      border: 1px solid #1e1e1e;
+      border-radius: 24px;
+      padding: 36px 32px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .spec-card:hover {
+      transform: translateY(-6px);
+      border-color: #2a2a2a;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 30px rgba(0, 113, 227, 0.08);
+    }
+
+    .spec-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+    }
+
+    .spec-card-icon {
+      font-size: 28px;
+      margin-bottom: 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 56px;
+      height: 56px;
+      background: rgba(0, 113, 227, 0.1);
+      border-radius: 16px;
+      border: 1px solid rgba(0, 113, 227, 0.2);
+    }
+
+    .spec-card-value {
+      font-size: 48px;
+      font-weight: 800;
+      letter-spacing: -2px;
+      line-height: 1;
+      margin-bottom: 6px;
+      background: linear-gradient(135deg, #ffffff 0%, #888 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .spec-card-label {
+      font-size: 13px;
+      color: #555;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-weight: 500;
+      margin-bottom: 20px;
+    }
+
+    .spec-card-desc {
+      font-size: 14px;
+      color: #666;
+      line-height: 1.6;
+    }
+
+    .spec-bar-wrap {
+      margin-top: 18px;
+      height: 3px;
+      background: #1e1e1e;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .spec-bar {
+      height: 100%;
+      border-radius: 3px;
+      background: linear-gradient(90deg, #0071e3, #7c3aed);
+    }
+
+    @media (max-width: 900px) {
+      .specs-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .specs-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* COLORS */
+    .colors {
+      padding: 100px 60px;
+      background: #000;
+      text-align: center;
+    }
+
+    .color-swatches {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 50px;
+    }
+
+    .swatch {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .swatch-circle {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .swatch:hover .swatch-circle {
+      border-color: #fff;
+      transform: scale(1.1);
+    }
+
+    .swatch span {
+      font-size: 13px;
+      color: #888;
+    }
+
+    /* CTA SECTION */
+    .cta-section {
+      padding: 120px 60px;
+      background: radial-gradient(ellipse at center, #1a1a2e 0%, #000 60%);
+      text-align: center;
+    }
+
+    .cta-section h2 {
+      font-size: clamp(36px, 6vw, 64px);
+      font-weight: 700;
+      letter-spacing: -1.5px;
+      margin-bottom: 20px;
+    }
+
+    .cta-section p {
+      color: #888;
+      font-size: 18px;
+      margin-bottom: 44px;
+    }
+
+    .price-tag {
+      font-size: 48px;
+      font-weight: 700;
+      margin-bottom: 36px;
+      color: #fff;
+    }
+
+    .price-tag span {
+      font-size: 24px;
+      color: #888;
+      font-weight: 300;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #0a0a0a;
+      border-top: 1px solid #1a1a1a;
+      padding: 50px 60px;
+      text-align: center;
+    }
+
+    footer p {
+      color: #444;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    footer .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    footer .footer-links a {
+      color: #555;
+      text-decoration: none;
+      font-size: 13px;
+      transition: color 0.2s;
+    }
+
+    footer .footer-links a:hover {
+      color: #aaa;
+    }
+
+    /* SCROLL ANIMATIONS */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.fade-left {
+      transform: translateX(-40px);
+    }
+
+    .reveal.fade-right {
+      transform: translateX(40px);
+    }
+
+    .reveal.scale-up {
+      transform: scale(0.92) translateY(20px);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0) translateX(0) scale(1);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+    .reveal-delay-6 { transition-delay: 0.6s; }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav {
+        padding: 16px 24px;
+      }
+
+      nav ul {
+        display: none;
+      }
+
+      .features,
+      .specs,
+      .colors,
+      .cta-section {
+        padding: 70px 24px;
+      }
+
+      footer {
+        padding: 40px 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">Apple</div>
+    <ul>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#specs">Specs</a></li>
+      <li><a href="#colors">Colors</a></li>
+      <li><a href="#buy">Buy</a></li>
+    </ul>
+    <a href="#buy" class="nav-cta">Order Now</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="badge">&#x2728; Just Arrived — iPhone 16 Pro Max</div>
+    <h1>iPhone 16<br>Pro Max</h1>
+    <p class="subtitle">Titanium. So strong. So light. So Pro.</p>
+    <div class="cta-group">
+      <a href="#buy" class="btn-primary">Buy Now</a>
+      <a href="#features" class="btn-secondary">Learn More</a>
+    </div>
+    <div class="phone-visual">
+      <img src="iphone.png" alt="iPhone 16 Pro Max" />
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features" id="features">
+    <p class="section-label reveal">Features</p>
+    <h2 class="section-title reveal reveal-delay-1">Built for what's next.</h2>
+    <p class="section-desc reveal reveal-delay-2">Every detail of iPhone 16 Pro Max is engineered to push the limits of what a smartphone can do.</p>
+
+    <div class="features-grid">
+      <div class="feature-card reveal reveal-delay-1">
+        <div class="feature-icon">&#128247;</div>
+        <h3>48MP Fusion Camera</h3>
+        <p>A next-generation camera system with a 48MP Fusion lens, 5x optical zoom, and a brand-new 48MP Ultra Wide camera.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-2">
+        <div class="feature-icon">&#9889;</div>
+        <h3>A18 Pro Chip</h3>
+        <p>The most powerful chip ever in an iPhone. Designed for Apple Intelligence, it handles demanding tasks with ease.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-3">
+        <div class="feature-icon">&#128187;</div>
+        <h3>Apple Intelligence</h3>
+        <p>AI that understands you — smarter Siri, writing tools, image creation, and privacy built into every feature.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-4">
+        <div class="feature-icon">&#127775;</div>
+        <h3>6.9" Super Retina XDR</h3>
+        <p>The largest, most immersive display ever on an iPhone. ProMotion with up to 120Hz for ultra-smooth scrolling.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-5">
+        <div class="feature-icon">&#128267;</div>
+        <h3>All-Day Battery</h3>
+        <p>Up to 33 hours of video playback. USB-C fast charging gets you 50% in just 30 minutes.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-6">
+        <div class="feature-icon">&#127758;</div>
+        <h3>Satellite Connectivity</h3>
+        <p>Emergency SOS via satellite keeps you connected even when there's no cell coverage — wherever you are.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPECS -->
+  <section class="specs" id="specs">
+    <p class="section-label reveal">Specifications</p>
+    <h2 class="section-title reveal reveal-delay-1">The numbers speak.</h2>
+    <p class="section-desc reveal reveal-delay-2">Raw power and precision in every dimension.</p>
+
+    <div class="specs-grid">
+      <div class="spec-card reveal scale-up reveal-delay-1">
+        <div class="spec-card-icon">&#127775;</div>
+        <div class="spec-card-value">6.9"</div>
+        <div class="spec-card-label">Super Retina XDR</div>
+        <div class="spec-card-desc">ProMotion display with always-on support and up to 2000 nits peak brightness.</div>
+        <div class="spec-bar-wrap"><div class="spec-bar" style="width: 92%;"></div></div>
+      </div>
+      <div class="spec-card reveal scale-up reveal-delay-2">
+        <div class="spec-card-icon">&#128247;</div>
+        <div class="spec-card-value">48MP</div>
+        <div class="spec-card-label">Fusion Camera</div>
+        <div class="spec-card-desc">Next-gen main sensor with larger pixels for stunning detail in any light.</div>
+        <div class="spec-bar-wrap"><div class="spec-bar" style="width: 96%;"></div></div>
+      </div>
+      <div class="spec-card reveal scale-up reveal-delay-3">
+        <div class="spec-card-icon">&#9889;</div>
+        <div class="spec-card-value">A18</div>
+        <div class="spec-card-label">Pro Chip</div>
+        <div class="spec-card-desc">3nm architecture with a 6-core GPU built for Apple Intelligence workloads.</div>
+        <div class="spec-bar-wrap"><div class="spec-bar" style="width: 100%;"></div></div>
+      </div>
+      <div class="spec-card reveal scale-up reveal-delay-4">
+        <div class="spec-card-icon">&#128267;</div>
+        <div class="spec-card-value">33hr</div>
+        <div class="spec-card-label">Battery Life</div>
+        <div class="spec-card-desc">The longest battery life ever in an iPhone. USB-C fast charge to 50% in 30 min.</div>
+        <div class="spec-bar-wrap"><div class="spec-bar" style="width: 88%;"></div></div>
+      </div>
+      <div class="spec-card reveal scale-up reveal-delay-5">
+        <div class="spec-card-icon">&#128269;</div>
+        <div class="spec-card-value">5x</div>
+        <div class="spec-card-label">Optical Zoom</div>
+        <div class="spec-card-desc">Tetraprism telephoto lens with second-generation optical image stabilization.</div>
+        <div class="spec-bar-wrap"><div class="spec-bar" style="width: 80%;"></div></div>
+      </div>
+      <div class="spec-card reveal scale-up reveal-delay-6">
+        <div class="spec-card-icon">&#127909;</div>
+        <div class="spec-card-value">4K</div>
+        <div class="spec-card-label">120fps Video</div>
+        <div class="spec-card-desc">Cinema-grade video with Apple Log and ProRes recording at 120 frames per second.</div>
+        <div class="spec-bar-wrap"><div class="spec-bar" style="width: 94%;"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLORS -->
+  <section class="colors" id="colors">
+    <p class="section-label reveal">Finish</p>
+    <h2 class="section-title reveal reveal-delay-1">Four stunning finishes.</h2>
+    <p class="section-desc reveal reveal-delay-2">Crafted from Grade 5 titanium — the same alloy used in spacecraft.</p>
+
+    <div class="color-swatches">
+      <div class="swatch reveal reveal-delay-1">
+        <div class="swatch-circle" style="background: linear-gradient(135deg, #b0b0b0, #888);"></div>
+        <span>Natural Titanium</span>
+      </div>
+      <div class="swatch reveal reveal-delay-2">
+        <div class="swatch-circle" style="background: linear-gradient(135deg, #2c2c2c, #1a1a1a);"></div>
+        <span>Black Titanium</span>
+      </div>
+      <div class="swatch reveal reveal-delay-3">
+        <div class="swatch-circle" style="background: linear-gradient(135deg, #e8e0d0, #c8bca8);"></div>
+        <span>White Titanium</span>
+      </div>
+      <div class="swatch reveal reveal-delay-4">
+        <div class="swatch-circle" style="background: linear-gradient(135deg, #8b6914, #6b4f10);"></div>
+        <span>Desert Titanium</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUY / CTA -->
+  <section class="cta-section" id="buy">
+    <h2 class="reveal">Get iPhone 16 Pro Max.</h2>
+    <p class="reveal reveal-delay-1">Free delivery. Easy trade-in. Apple Card Monthly Installments available.</p>
+    <div class="price-tag reveal reveal-delay-2">From $1,199 <span>/ or $33.25/mo.</span></div>
+    <div class="cta-group reveal reveal-delay-3" style="justify-content: center;">
+      <a href="#" class="btn-primary">Buy Now</a>
+      <a href="#" class="btn-secondary">Compare Models</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Use</a>
+      <a href="#">Sales Policy</a>
+      <a href="#">Legal</a>
+      <a href="#">Site Map</a>
+    </div>
+    <p>Copyright &copy; 2026 Apple Inc. All rights reserved.</p>
+    <p style="margin-top: 4px;">Designed for demonstration purposes.</p>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
